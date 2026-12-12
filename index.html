@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio pessoal de Ismael Anderson Pereira da Silva, estudante de Técnico em Informática.">
+  <title>Ismael Anderson | Portfólio</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121e32;
+      --text: #f3f6fc;
+      --muted: #b7c3d6;
+      --accent: #52d6c7;
+      --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { width: min(100% - 36px, 1000px); margin: auto; }
+    header { border-bottom: 1px solid var(--line); background: rgba(11,18,32,.94); }
+    nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; letter-spacing: .4px; color: var(--accent); }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: .94rem; }
+    nav a:hover { color: var(--accent); }
+    .hero { padding: 82px 0 66px; }
+    .tag {
+      display: inline-block; color: var(--accent); border: 1px solid rgba(82,214,199,.4);
+      background: rgba(82,214,199,.08); border-radius: 999px;
+      padding: 6px 13px; font-size: .85rem; margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.08; max-width: 780px; }
+    h1 span { color: var(--accent); }
+    .intro { color: var(--muted); max-width: 680px; margin-top: 22px; font-size: 1.08rem; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn {
+      display: inline-block; padding: 11px 18px; border-radius: 9px;
+      text-decoration: none; font-weight: 700; border: 1px solid var(--accent);
+    }
+    .primary { background: var(--accent); color: #07131b; }
+    .secondary { color: var(--accent); }
+    section { padding: 36px 0; }
+    .section-title { font-size: 1.65rem; margin-bottom: 18px; }
+    .section-title::after {
+      content: ""; display: block; width: 48px; height: 3px;
+      background: var(--accent); margin-top: 8px; border-radius: 4px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 14px; padding: 23px; height: 100%;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card h3 { color: var(--accent); margin-bottom: 8px; }
+    .card p, .card li { color: var(--muted); }
+    .card ul { padding-left: 20px; }
+    .highlight { color: var(--text); font-weight: 700; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+    .chip {
+      color: var(--muted); background: rgba(255,255,255,.05);
+      border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px; font-size: .92rem;
+    }
+    footer {
+      margin-top: 48px; border-top: 1px solid var(--line);
+      padding: 25px 0; text-align: center; color: var(--muted); font-size: .9rem;
+    }
+    @media (max-width: 650px) {
+      nav { padding: 15px 0; }
+      nav a { margin: 0 12px 0 0; }
+      .hero { padding: 58px 0 42px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">MEU PORTFÓLIO</div>
+        <div>
+          <a href="#sobre">Sobre</a>
+          <a href="#formacao">Formação</a>
+          <a href="#habilidades">Habilidades</a>
+          <a href="#projetos">Projetos</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="sobre">
+      <span class="tag">Estudante de Informática</span>
+      <h1>Olá, eu sou <span>Ismael Anderson</span>.</h1>
+      <p class="intro">
+        Sou estudante do 3º ano do Ensino Médio e do curso Técnico em Informática.
+        Tenho interesse em tecnologia, desenvolvimento web e aprendizagem contínua.
+        Busco aprimorar meus conhecimentos, desenvolver projetos e adquirir experiências
+        que contribuam para minha formação pessoal e profissional.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#formacao">Conheça minha formação</a>
+        <a class="btn secondary" href="#projetos">Ver meus projetos</a>
+      </div>
+    </section>
+
+    <section class="container" id="formacao">
+      <h2 class="section-title">Formação e identificação</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Aluno</h3>
+          <p class="highlight">Ismael Anderson Pereira da Silva</p>
+          <p>Estudante do 3º ano do Ensino Médio.</p>
+        </article>
+        <article class="card">
+          <h3>Instituição de ensino</h3>
+          <p class="highlight">Escola Estadual Professor Abel Freire Coelho</p>
+          <p>Mossoró – Rio Grande do Norte.</p>
+        </article>
+        <article class="card">
+          <h3>Curso</h3>
+          <p class="highlight">Técnico em Informática</p>
+          <p>Curso em andamento, com conclusão prevista para 2027.</p>
+        </article>
+        <article class="card">
+          <h3>Área de interesse</h3>
+          <p class="highlight">Tecnologia e desenvolvimento</p>
+          <p>Aprender ferramentas digitais e desenvolver soluções por meio da informática.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="habilidades">
+      <h2 class="section-title">Habilidades e conhecimentos</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Programação e desenvolvimento</h3>
+          <ul>
+            <li>Java – conhecimentos básicos.</li>
+            <li>HTML – conhecimentos básicos.</li>
+            <li>CSS – conhecimentos básicos.</li>
+            <li>Criação e edição de páginas web.</li>
+            <li>GitHub – conhecimentos básicos e publicação com GitHub Pages.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Ferramentas digitais</h3>
+          <ul>
+            <li>Microsoft Word – intermediário.</li>
+            <li>Microsoft Excel – básico.</li>
+            <li>Microsoft PowerPoint – básico.</li>
+            <li>Pesquisa e navegação na internet.</li>
+            <li>Organização de arquivos e documentos.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Habilidades pessoais</h3>
+          <ul>
+            <li>Facilidade para aprender.</li>
+            <li>Organização e responsabilidade.</li>
+            <li>Criatividade e resolução de problemas.</li>
+            <li>Comunicação e trabalho em equipe.</li>
+            <li>Interesse por tecnologia e inovação.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Objetivo</h3>
+          <p>
+            Continuar desenvolvendo meus conhecimentos, adquirir experiência
+            e ampliar minhas habilidades na área de tecnologia e no ambiente profissional.
+          </p>
+        </article>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Tecnologias e ferramentas</h3>
+        <div class="chips">
+          <span class="chip">Java</span>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">GitHub</span>
+          <span class="chip">Word</span>
+          <span class="chip">Excel</span>
+          <span class="chip">PowerPoint</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="projetos">
+      <h2 class="section-title">Projetos desenvolvidos</h2>
+      <article class="card">
+        <h3>Idoso Seguro</h3>
+        <p>
+          Desenvolvi o site <span class="highlight">Idoso Seguro</span> como projeto acadêmico
+          do curso Técnico em Informática. O objetivo é orientar pessoas idosas sobre segurança
+          digital, prevenção de golpes e uso mais seguro da internet.
+        </p>
+        <p style="margin-top:12px">
+          O projeto foi construído como uma página web e publicado online por meio do GitHub Pages.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Ismael Anderson Pereira da Silva · Técnico em Informática</p>
+      <p>Portfólio pessoal desenvolvido com HTML e CSS.</p>
+    </div>
+  </footer>
+</body>
+</html>
