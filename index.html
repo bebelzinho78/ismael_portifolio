@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfólio pessoal de Ismael Anderson Pereira da Silva, estudante de Técnico em Informática.">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="application-name" content="Ismael Portfólio">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Ismael Portfólio">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <title>Ismael Anderson | Portfólio</title>
   <style>
     :root {
@@ -126,7 +135,7 @@
         <article class="card">
           <h3>Curso</h3>
           <p class="highlight">Técnico em Informática</p>
-          <p>Curso em andamento, com conclusão prevista para 2027.</p>
+          <p>Curso em andamento, com conclusão prevista para 2026.</p>
         </article>
         <article class="card">
           <h3>Área de interesse</h3>
@@ -213,5 +222,73 @@
       <p>Portfólio pessoal desenvolvido com HTML e CSS.</p>
     </div>
   </footer>
+
+  <script>
+    // Registra o service worker para permitir o uso offline e a instalação do PWA.
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker
+          .register("./service-worker.js")
+          .catch(function (error) {
+            console.error("Não foi possível registrar o service worker.", error);
+          });
+      });
+    }
+
+    // Exibe um botão de instalação quando o Chrome permitir instalar o aplicativo.
+    var deferredInstallPrompt = null;
+
+    function removeInstallButton() {
+      var button = document.getElementById("install-app");
+      if (button) button.remove();
+    }
+
+    function showInstallButton() {
+      if (document.getElementById("install-app")) return;
+
+      var actions = document.querySelector(".actions");
+      if (!actions) return;
+
+      var button = document.createElement("a");
+      button.id = "install-app";
+      button.className = "btn secondary";
+      button.href = "#";
+      button.textContent = "Instalar aplicativo";
+
+      button.addEventListener("click", function (event) {
+        event.preventDefault();
+        if (!deferredInstallPrompt) return;
+
+        try {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice
+            .then(function () {
+              deferredInstallPrompt = null;
+              removeInstallButton();
+            })
+            .catch(function () {
+              deferredInstallPrompt = null;
+              removeInstallButton();
+            });
+        } catch (error) {
+          deferredInstallPrompt = null;
+          removeInstallButton();
+        }
+      });
+
+      actions.appendChild(button);
+    }
+
+    window.addEventListener("beforeinstallprompt", function (event) {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      showInstallButton();
+    });
+
+    window.addEventListener("appinstalled", function () {
+      deferredInstallPrompt = null;
+      removeInstallButton();
+    });
+  </script>
 </body>
 </html>
